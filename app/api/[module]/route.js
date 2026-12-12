@@ -1,0 +1,3 @@
+import {getAll,create,getModules} from "../../../lib/store";
+export async function GET(_req,{params}){if(!getModules().includes(params.module))return Response.json({error:"Module not found"},{status:404});return Response.json(getAll(params.module));}
+export async function POST(req,{params}){if(!getModules().includes(params.module))return Response.json({error:"Module not found"},{status:404});try{const p=await req.json();if(!p||typeof p!=="object"||Array.isArray(p))return Response.json({error:"Record object required"},{status:400});return Response.json(create(params.module,p),{status:201});}catch{return Response.json({error:"Invalid JSON"},{status:400});}}
